@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>ThreadDock</Name>
+  <Repository>ghcr.io/marcvandecoevering/threaddock:latest</Repository>
+  <Network>host</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <ExtraParams>--cap-add=NET_ADMIN --stop-timeout=30 --log-opt max-size=5m --log-opt max-file=3</ExtraParams>
+  <WebUI>http://[IP]:8585/</WebUI>
+  <Icon>https://raw.githubusercontent.com/marcvandecoevering/ThreadDock/main/web/mark.svg</Icon>
+  <Project>https://github.com/marcvandecoevering/ThreadDock</Project>
+  <Support>https://github.com/marcvandecoevering/ThreadDock/issues</Support>
+  <TemplateURL>https://raw.githubusercontent.com/marcvandecoevering/unraid-templates/main/templates/threaddock.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/marcvandecoevering/ThreadDock/main/docs/community-apps.md</ReadMe>
+  <Category>HomeAutomation:</Category>
+  <License>MIT</License>
+  <Beta>true</Beta>
+  <Overview>Run a Thread border router and a Matter controller in one container. Map the mesh, name routers, set up a second XIAO ESP32-C6 over USB and add Matter devices using Home Assistant on your phone or a sharing code.</Overview>
+  <Requires>x86-64, a flashed XIAO ESP32-C6 USB RCP, TUN, IPv4 and IPv6 forwarding, multicast and free TCP ports 8585, 8586 and 5580. Uses host networking and NET_ADMIN to set LAN firewall and IPv6 rules. No login on the dashboard or APIs. Use only a trusted LAN. Read the setup guide first. Never install alongside an existing ThreadDock instance.</Requires>
+  <Screenshot>https://raw.githubusercontent.com/marcvandecoevering/ThreadDock/main/docs/images/overview.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/marcvandecoevering/ThreadDock/main/docs/images/network.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/marcvandecoevering/ThreadDock/main/docs/images/phone.png</Screenshot>
+  <Config Name="USB Thread radio" Target="" Default="" Mode="" Description="Required. Enter your host serial device followed by :/dev/ttyUSB0, for example /dev/ttyACM0:/dev/ttyUSB0. Check the device after reboot. See the guide for a stable path." Type="Device" Display="always" Required="true" Mask="false"/>
+  <Config Name="LAN interface" Target="BACKBONE_IF" Default="br0" Mode="" Description="Interface with your reserved address. Match the IPv6 settings path below." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Server IPv4" Target="LAN_IP" Default="" Mode="" Description="Reserved IPv4 on the selected interface. Enter only the address." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Trusted IPv4 subnet" Target="LAN_CIDR" Default="" Mode="" Description="Your trusted LAN in CIDR notation. Every client in this subnet can manage ThreadDock." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Interface IPv6 settings" Target="/td-ipv6" Default="/proc/sys/net/ipv6/conf/br0" Mode="rw" Description="Replace br0 with the LAN interface above. Only mount that interface directory. Saves no original settings. See preflight before installation." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Private appdata" Target="/data" Default="/mnt/user/appdata/threaddock" Mode="rw" Description="Persistent Thread and Matter credentials. Use a new dedicated directory protected from network shares." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Dashboard data" Target="/dashboard" Default="/mnt/user/appdata/threaddock/dashboard" Mode="rw" Description="Private folder for router names and identity. Use the dashboard subfolder of your appdata path. Ownership is set to UID 1001." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Display name" Target="SERVER_NAME" Default="" Mode="" Description="Optional. Defaults to your Unraid hostname." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="TUN device" Target="" Default="/dev/net/tun" Mode="" Description="Required for the Thread network interface." Type="Device" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Community Apps startup checks" Target="THREADDOCK_CA" Default="1" Mode="" Description="Keep enabled to validate network settings and prepare the dashboard data." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+</Container>
