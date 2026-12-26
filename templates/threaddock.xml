@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Container version="2">
   <Name>ThreadDock</Name>
-  <Repository>ghcr.io/marcvandecoevering/threaddock:beta-0.9.0</Repository>
+  <Repository>ghcr.io/marcvandecoevering/threaddock:latest</Repository>
   <Network>host</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
@@ -10,11 +10,11 @@
   <Icon>https://raw.githubusercontent.com/marcvandecoevering/ThreadDock/main/web/mark.svg</Icon>
   <Project>https://github.com/marcvandecoevering/ThreadDock</Project>
   <Support>https://github.com/marcvandecoevering/ThreadDock/issues</Support>
-  <TemplateURL>https://raw.githubusercontent.com/marcvandecoevering/unraid-templates/development/1.0/templates/threaddock.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/marcvandecoevering/unraid-templates/main/templates/threaddock.xml</TemplateURL>
   <ReadMe>https://raw.githubusercontent.com/marcvandecoevering/ThreadDock/main/docs/community-apps.md</ReadMe>
   <Category>HomeAutomation:</Category>
   <License>MIT</License>
-  <Beta>true</Beta>
+  <Beta>false</Beta>
   <Overview>Run a Thread border router and a Matter controller in one container. Map the mesh, name routers, set up a second XIAO ESP32-C6 over USB and add Matter devices using Home Assistant on your phone or a sharing code.</Overview>
   <Requires>x86-64, a flashed XIAO ESP32-C6 USB RCP, TUN, IPv4 and IPv6 forwarding, multicast and free TCP ports 8585, 8586 and 5580. Uses host networking and NET_ADMIN to set LAN firewall and IPv6 rules. HTTPS and setup code required. Restrict raw controller access to one trusted Home Assistant IP. Use only a trusted LAN. Read the setup guide first. Never install alongside an existing ThreadDock instance.</Requires>
   <Screenshot>https://raw.githubusercontent.com/marcvandecoevering/ThreadDock/main/docs/images/overview.png</Screenshot>
