@@ -8,7 +8,8 @@
   <Project>https://github.com/marcvandecoevering/Discord-Music</Project>
   <Support>https://github.com/marcvandecoevering/Discord-Music/issues</Support>
   <TemplateURL>https://raw.githubusercontent.com/marcvandecoevering/unraid-templates/main/templates/discord-music.xml</TemplateURL>
-  <Category>MediaApp:Music</Category><Beta>true</Beta>
+  <Category>MediaApp:Music</Category>
+  <Version>2.0.0</Version>
   <Overview>Personal Discord music player with playlists, a web interface and automatic voice channel management. Requires x86-64 and a Discord bot. Independent FFmpeg player; no external music-app download. Imports existing local libraries.</Overview>
   <Config Name="Web port" Target="8080" Default="18087" Mode="tcp" Type="Port" Display="always" Required="true">18087</Config>
   <Config Name="Music library" Target="/data" Default="/mnt/user/appdata/discord-music/data" Mode="rw" Type="Path" Display="always" Required="true">/mnt/user/appdata/discord-music/data</Config>
